@@ -11,7 +11,7 @@ def main():
     print("Hello from aipythonproject!")
     # print(os.environ.get("OPENAI_API_KEY"))
 
-    information ="""
+    info ="""
     Elon Reeve Musk (born June 28, 1971) is an industrialist. He is the chief executive officer (CEO) and largest shareholder of Tesla and SpaceX and has been the wealthiest person in the world since 2025, briefly becoming the only trillionaire (in terms of US dollars) in June 2026; as of December 2026, Forbes estimates his net worth to be $919 billion.
 
 Born into the wealthy Musk family in Pretoria, South Africa, Musk emigrated to Canada in 1989; he has Canadian citizenship as his mother Maye was born there. He received bachelor's degrees in 1997 from the University of Pennsylvania before moving to California, United States, to pursue business ventures. In 1995, he co-founded Zip2, a web software company. Following its sale in 1999, he co-founded X.com, an e-commerce payment system that merged with Confinity in March 2000 to form PayPal.
@@ -35,7 +35,8 @@ Musk is a supporter of global far-right politics, figures, and political parties
     # OpenAiLlm = ChatOpenAI(model="gpt-6.2-sol")
     openaillm = ChatOllama(temperature=0, model="gemma3:270m")
     chain = summary_prompt_template | openaillm
-    response = chain.invoke(input={"information": information})
+    response = chain.invoke(input={"information": info})
+    #information in the "" cannot be changed must exactly same since template expects "information" changing it will throw error
     print(response.content)
 
   # information --> data or we can say data it has to refer may be pdf/ training data/chrome as well
