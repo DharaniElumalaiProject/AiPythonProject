@@ -5,6 +5,11 @@
 .env
 .env.*
 
+
+# Ollama
+.ollama/
+OllamaSetup.exe
+
 # Python cache
 __pycache__/
 *.py[cod]
